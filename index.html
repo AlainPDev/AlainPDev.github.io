@@ -3,191 +3,193 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Alain Perez · Security, Python and Cloud</title>
-<meta name="description" content="Alain Perez: security engineer in training with bug bounty reports on HackerOne, certifications, write-ups and open tools.">
+<title>Alain Perez · Bug bounty, DevSecOps and Cloud</title>
+<meta name="description" content="Alain Perez (nomadhacker1): bug bounty hunter on HackerOne with PMP, Security+, SC-900 and more. Write-ups, tools and certifications.">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F5F7F6;--panel:#fff;--ink:#16252D;--mute:#56676F;--line:#D3DCD9;--accent:#0F766E;
---crit:#B42318;--high:#C2410C;--med:#946200;--low:#1D6FA5;--none:#56676F;
---display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
-@media (prefers-color-scheme:dark){:root{--bg:#0E171B;--panel:#142026;--ink:#E6EEEC;--mute:#98AAB0;--line:#27373E;--accent:#4FD1C0;
---crit:#F97066;--high:#FB923C;--med:#FACC15;--low:#60A5FA;--none:#98AAB0}}
+:root{--paper:#EEF2F7;--panel:#fff;--ink:#14213A;--mute:#55627A;--line:#D3DAE6;--navy:#13294B;--navy2:#0C1B35;--gold:#E0BC6A;
+--red:#B3261E;--blue:#2956A8;--green:#1B7447;--goldt:#85650F;--crit:#B3261E;--high:#BD5316;--med:#946200;--low:#2956A8;--none:#55627A;
+--display:"Unbounded","Arial Black",system-ui,sans-serif;--body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root{--paper:#0A1324;--panel:#111D33;--ink:#E8EDF5;--mute:#9BA9BF;--line:#233250;
+--red:#FF8F86;--blue:#8DB0F3;--green:#6FD6A2;--goldt:#E6C170;--crit:#FF8F86;--high:#FFA66B;--med:#F5CF5B;--low:#8DB0F3;--none:#9BA9BF}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.65 var(--body)}
-a{color:var(--accent);text-underline-offset:3px}
-a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
-.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
-.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;gap:1.5rem;align-items:center;justify-content:space-between;min-height:3.5rem;flex-wrap:wrap}
-.brand{font:700 1.05rem var(--display);color:var(--ink);text-decoration:none}
-nav{display:flex;gap:1.1rem;flex-wrap:wrap}
-nav a{color:var(--mute);text-decoration:none;font-size:.95rem}
-nav a:hover{color:var(--ink)}
-.hero{padding:5rem 0 3rem}
-.status{display:inline-block;font-size:.9rem;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:.15rem .8rem;margin:0 0 1.5rem}
-h1{font:800 clamp(2.8rem,8vw,5.5rem)/.98 var(--display);letter-spacing:-.03em;margin:0 0 1rem}
-.role{font:500 1.25rem var(--display);color:var(--accent);margin:0 0 1.25rem}
-.intro{max-width:40rem;font-size:1.1rem;margin:0 0 1.5rem}
-.links{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin:0;padding:0;list-style:none;font-weight:500}
-.board{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;margin-top:2.5rem}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.02rem/1.65 var(--body)}
+a{color:var(--blue);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:3px}
+.wrap{max-width:66rem;margin:0 auto;padding:0 1.25rem}
+.top{position:sticky;top:0;z-index:5;background:var(--navy);border-bottom:1px solid rgba(224,188,106,.4)}
+.top .wrap{display:flex;gap:1rem 1.5rem;align-items:center;justify-content:space-between;min-height:3.4rem;flex-wrap:wrap}
+.top a{color:#DCE4F2;text-decoration:none;font-size:.95rem}
+.top a:hover{color:var(--gold)}
+.brand{font:700 .95rem var(--display);color:var(--gold)!important}
+nav{display:flex;gap:1.2rem;flex-wrap:wrap}
+.hero{display:grid;grid-template-columns:minmax(16rem,22rem) 1fr;gap:3rem;align-items:center;padding:3.5rem 0 3rem}
+.cover{color:var(--gold);background:linear-gradient(165deg,var(--navy),var(--navy2));border-radius:14px;padding:2rem 1.8rem;min-height:26rem;display:flex;flex-direction:column;justify-content:space-between;
+box-shadow:inset 0 0 0 7px var(--navy),inset 0 0 0 8px rgba(224,188,106,.55),0 18px 40px -18px rgba(8,16,40,.6)}
+.cover svg{width:5rem;height:5rem}
+.cover p{margin:0;font-size:.95rem;color:#C9D4E8}
+h1{font:700 clamp(1.9rem,4.2vw,2.7rem)/1.1 var(--display);margin:0 0 .6rem;color:var(--gold)}
+.handle{font-weight:600;color:var(--gold)!important}
+.status{display:inline-block;font-size:.9rem;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:.15rem .8rem;margin:0 0 1.2rem}
+.role{font:500 1.05rem var(--display);margin:0 0 1rem}
+.intro{font-size:1.15rem;max-width:38rem;margin:0 0 1.4rem}
+.links{display:flex;flex-wrap:wrap;gap:.4rem 1.3rem;margin:0 0 .8rem;padding:0;list-style:none;font-weight:600}
+.langs{color:var(--mute);margin:0}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;margin-top:1.8rem}
 .board[hidden]{display:none}
-.tile{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:6px;padding:.8rem 1rem}
-.tile b{display:block;font:800 2.4rem/1 var(--display);color:var(--c)}
+.tile{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:4px 4px 8px 8px;padding:.7rem .9rem}
+.tile b{display:block;font:700 2rem/1.1 var(--display);color:var(--c)}
 .tile span{font-size:.9rem;color:var(--mute)}
-.sec{display:grid;grid-template-columns:13rem 1fr;gap:1rem 2.5rem;padding:3rem 0;border-top:1px solid var(--line)}
-h2{font:700 1.5rem/1.2 var(--display);margin:0;position:sticky;top:5rem;align-self:start}
-h3{font:600 1rem var(--body);margin:0}
+.sec{padding:2.8rem 0;border-top:1px solid var(--line)}
+h2{display:flex;align-items:center;gap:1rem;font:700 1.25rem/1.2 var(--display);margin:0 0 1.5rem}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+h3{font:600 .98rem var(--body);margin:0;color:var(--mute)}
 .empty{color:var(--mute);margin:0;max-width:34rem}
-.stats{display:flex;flex-wrap:wrap;gap:.5rem 2rem;margin:0 0 1.5rem}
+.stats{display:flex;flex-wrap:wrap;gap:.5rem 2rem;margin:0 0 1.4rem}
 .stats div{display:flex;gap:.5rem;align-items:baseline}
-.stats dt{color:var(--mute);font-size:.9rem}.stats dd{margin:0;font:700 1.3rem var(--display)}
+.stats dt{color:var(--mute);font-size:.9rem}.stats dd{margin:0;font:700 1.15rem var(--display)}
 .rows{list-style:none;margin:0;padding:0}
 .rows>li{padding:1rem 0;border-bottom:1px solid var(--line)}
-.rows>li:first-child{padding-top:0}
+.rows h3{color:var(--ink);font-size:1.05rem}
 .meta{color:var(--mute);font-size:.92rem;margin:.2rem 0 0}
 .sev{display:inline-flex;align-items:center;gap:.4rem;font-size:.85rem;font-weight:600;color:var(--c);border:1px solid var(--c);border-radius:99px;padding:0 .6rem;margin-right:.6rem}
 .sev::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--c)}
-.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0 0;padding:0;list-style:none}
+.grp{margin:0 0 1.2rem}
+.stamps{display:flex;flex-wrap:wrap;gap:.9rem 1.1rem;list-style:none;margin:.5rem 0 0;padding:.3rem}
+.stamp{--c:var(--blue);color:var(--c);border:2px solid var(--c);outline:1px solid var(--c);outline-offset:3px;border-radius:6px;padding:.3rem .8rem;font-weight:600;line-height:1.3;transform:rotate(var(--r,0deg))}
+.stamp:nth-child(3n+1){--r:-1.3deg}.stamp:nth-child(3n+2){--r:.9deg}.stamp:nth-child(3n){--r:-.4deg}
+.stamp small{display:block;font-weight:500;font-size:.78rem;opacity:.85}
+.stamp a{color:inherit;text-decoration:none}
+.stamp.pending{--c:var(--mute);border-style:dashed;outline-style:dashed}
+.sub{font:600 1rem var(--display);margin:2rem 0 .3rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:1.1rem 1.2rem}
+.card h3{color:var(--ink);font-size:1.05rem}.card p{margin:.4rem 0 .6rem;font-size:.95rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0 0;padding:0;list-style:none}
 .chips li{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:.1rem .6rem;font-size:.92rem}
-.chips a{text-decoration:none}
-.grp{margin:0 0 1.6rem}.grp h3{margin-bottom:.1rem}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:1.1rem}
-.card p{margin:.4rem 0 .6rem;font-size:.95rem}
-.sub{font:600 1.05rem var(--display);margin:2rem 0 .6rem}
-.todo{list-style:none;margin:0;padding:0}
-.todo li{padding:.35rem 0;border-bottom:1px dashed var(--line)}
-.todo span{color:var(--mute)}
-footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--mute);font-size:.92rem}
-@media (max-width:720px){.sec{grid-template-columns:1fr}h2{position:static}.board{grid-template-columns:repeat(2,1fr)}.hero{padding-top:3rem}}
+footer{background:var(--navy);color:#C9D4E8;padding:2rem 0 2.4rem;font-size:.92rem}
+.mrz{font:500 .85rem/1.5 ui-monospace,"Courier New",monospace;color:var(--gold);opacity:.75;overflow:hidden;white-space:nowrap;margin:1rem 0 0}
+@media (max-width:760px){.hero{grid-template-columns:1fr;gap:2rem;padding-top:2rem}.cover{min-height:16rem}.board{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="#top" id="brand"></a>
-  <nav aria-label="Sections">
-    <a href="#bounties">Bug bounty</a><a href="#certs">Certifications</a><a href="#writeups">Write-ups</a><a href="#projects">Projects</a><a href="#stack">Stack</a>
-  </nav>
+  <nav aria-label="Sections"><a href="#bounties">Bug bounty</a><a href="#certs">Certifications</a><a href="#writeups">Write-ups</a><a href="#projects">Projects</a><a href="#stack">Stack</a></nav>
 </div></header>
 
 <main class="wrap" id="top">
   <section class="hero">
-    <p class="status" id="status"></p>
-    <h1 id="name"></h1>
-    <p class="role" id="role"></p>
-    <p class="intro" id="intro"></p>
-    <ul class="links" id="links"></ul>
-    <div class="board" id="board" hidden aria-label="Bug bounty reports by severity"></div>
+    <div class="cover">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="32" cy="32" r="22"/><ellipse cx="32" cy="32" rx="9" ry="22"/><path d="M10 32h44M14 21h36M14 43h36M32 4v12M32 48v12M4 32h12M48 32h12"/></svg>
+      <div><h1 id="name"></h1><p id="handle"></p></div>
+    </div>
+    <div>
+      <p class="status" id="status"></p>
+      <p class="role" id="role"></p>
+      <p class="intro" id="intro"></p>
+      <ul class="links" id="links"></ul>
+      <p class="langs" id="langs"></p>
+      <div class="board" id="board" hidden aria-label="Bug bounty reports by severity"></div>
+    </div>
   </section>
-
   <section class="sec" id="bounties"><h2>Bug bounty on HackerOne</h2><div id="bounty-body"></div></section>
   <section class="sec" id="certs"><h2>Certifications and training</h2><div id="cert-body"></div></section>
   <section class="sec" id="writeups"><h2>Write-ups</h2><div id="write-body"></div></section>
   <section class="sec" id="projects"><h2>Tools and projects</h2><div id="proj-body"></div></section>
-  <section class="sec" id="stack"><h2>Stack</h2><div id="stack-body"></div></section>
+  <section class="sec" id="stack"><h2>Stack and languages</h2><div id="stack-body"></div></section>
 </main>
-<footer><div class="wrap" id="foot"></div></footer>
+<footer><div class="wrap"><div id="foot"></div><div class="mrz" aria-hidden="true">P&lt;PORTFOLIO&lt;&lt;PEREZ&lt;&lt;ALAIN&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br>NOMADHACKER1&lt;&lt;HACKERONE&lt;&lt;DEVSECOPS&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div></div></footer>
 
 <script src="content.js"></script>
 <script>
 (function(){
-  var S = window.SITE, $ = function(id){return document.getElementById(id)};
-  // Build DOM with textContent only, and allow only safe URL schemes.
-  function safe(u){return typeof u==="string" && /^(https:\/\/|http:\/\/|mailto:|#|\/)/i.test(u) ? u : null}
-  function h(tag, attrs){
-    var e=document.createElement(tag); attrs=attrs||{};
-    for(var k in attrs){
-      if(k==="class") e.className=attrs[k];
-      else if(k==="href"){var u=safe(attrs[k]); if(u){e.setAttribute("href",u); if(/^https?:/i.test(u)){e.target="_blank"; e.rel="noopener noreferrer"}}}
-      else if(k==="style") e.style.cssText=attrs[k];
-      else e.setAttribute(k,attrs[k]);
+  var S=window.SITE,$=function(i){return document.getElementById(i)};
+  if(!S){document.querySelector("main").prepend(document.createTextNode("content.js did not load. Check the file is named content.js."));return}
+  function safe(u){return typeof u==="string"&&/^(https:\/\/|http:\/\/|mailto:|#|\/)/i.test(u)?u:null}
+  function h(tag,a){
+    var e=document.createElement(tag);a=a||{};
+    for(var k in a){
+      if(k==="class")e.className=a[k];
+      else if(k==="href"){var u=safe(a[k]);if(u){e.setAttribute("href",u);if(/^https?:/i.test(u)){e.target="_blank";e.rel="noopener noreferrer"}}}
+      else if(k==="style")e.style.cssText=a[k];
+      else e.setAttribute(k,a[k]);
     }
-    for(var i=2;i<arguments.length;i++){var c=arguments[i]; if(c==null||c===false) continue; e.append(c.nodeType?c:document.createTextNode(c))}
+    (function add(list){list.forEach(function(c){
+      if(c==null||c===false)return;
+      if(Array.isArray(c))add(c);else e.append(c.nodeType?c:document.createTextNode(c));
+    })})([].slice.call(arguments,2));
     return e;
   }
-  function link(text,url){return url ? h("a",{href:url},text) : text}
-  function empty(el,msg){el.append(h("p",{class:"empty"},msg))}
+  var link=function(t,u){return u?h("a",{href:u},t):t};
+  var empty=function(el,m){el.append(h("p",{class:"empty"},m))};
+  var TONES={red:1,blue:1,green:1,gold:1};
 
-  document.title = S.name + " · Security, Python and Cloud";
-  $("brand").textContent = S.name; $("name").textContent = S.name;
-  $("role").textContent = S.role; $("intro").textContent = S.intro; $("status").textContent = S.status;
-  $("foot").textContent = S.footer;
+  document.title=S.name+" · Bug bounty, DevSecOps and Cloud";
+  $("brand").textContent=S.handle||S.name;$("name").textContent=S.name;
+  $("handle").append(h("a",{class:"handle",href:S.links.hackerone},"@"+(S.handle||"")));
+  $("role").textContent=S.role;$("intro").textContent=S.intro;$("status").textContent=S.status;
+  $("langs").textContent=S.langs||"";$("foot").textContent=S.footer;
 
-  // Hero links
-  var L=S.links, labels={github:"GitHub",hackerone:"HackerOne",htb:"Hack The Box",credly:"Credly badges",linkedin:"LinkedIn",email:"Email"};
-  Object.keys(labels).forEach(function(k){ if(safe(L[k])) $("links").append(h("li",0,h("a",{href:L[k]},labels[k]))) });
+  var L=S.links,lab={github:"GitHub",hackerone:"HackerOne",credly:"Credly badges",htb:"Hack The Box",linkedin:"LinkedIn",email:"Email"};
+  Object.keys(lab).forEach(function(k){if(safe(L[k]))$("links").append(h("li",0,h("a",{href:L[k]},lab[k])))});
 
-  // Bug bounty
-  var SEV={Critical:"--crit",High:"--high",Medium:"--med",Low:"--low",None:"--none"}, order=["Critical","High","Medium","Low"];
-  var B=S.bounties||[], bb=$("bounty-body");
-  if(B.length){
-    var board=$("board"); board.hidden=false;
-    order.forEach(function(s){
-      var n=B.filter(function(b){return b.severity===s}).length;
-      board.append(h("div",{class:"tile",style:"--c:var("+SEV[s]+")"},h("b",0,String(n)),h("span",0,s)));
-    });
-  }
-  var st=S.h1||{}, statKeys=[["rank","Rank"],["reputation","Reputation"],["signal","Signal"],["impact","Impact"]];
-  var dl=h("dl",{class:"stats"}); statKeys.forEach(function(p){ if(st[p[0]]!=null) dl.append(h("div",0,h("dt",0,p[1]),h("dd",0,String(st[p[0]])))) });
-  if(dl.children.length) bb.append(dl);
+  var SEV={Critical:"--crit",High:"--high",Medium:"--med",Low:"--low",None:"--none"},order=["Critical","High","Medium","Low"];
+  var B=S.bounties||[],bb=$("bounty-body");
+  if(B.length){var bd=$("board");bd.hidden=false;
+    order.forEach(function(s){var n=B.filter(function(b){return b.severity===s}).length;
+      bd.append(h("div",{class:"tile",style:"--c:var("+SEV[s]+")"},h("b",0,String(n)),h("span",0,s)))})}
+  var st=S.h1||{},dl=h("dl",{class:"stats"});
+  [["rank","Rank"],["reputation","Reputation"],["signal","Signal"],["impact","Impact"]].forEach(function(p){
+    if(st[p[0]]!=null)dl.append(h("div",0,h("dt",0,p[1]),h("dd",0,String(st[p[0]]))))});
+  if(dl.children.length)bb.append(dl);
   if(B.length){
     var ul=h("ul",{class:"rows"});
-    B.slice().sort(function(a,b){return (order.indexOf(a.severity)+9)%9-(order.indexOf(b.severity)+9)%9 || String(b.date).localeCompare(String(a.date))}).forEach(function(b){
-      var c=SEV[b.severity]||SEV.None;
-      ul.append(h("li",0,
-        h("span",{class:"sev",style:"--c:var("+c+")"},b.severity||"None"),
+    B.slice().sort(function(a,b){return (order.indexOf(a.severity)+9)%9-(order.indexOf(b.severity)+9)%9||String(b.date).localeCompare(String(a.date))}).forEach(function(b){
+      ul.append(h("li",0,h("span",{class:"sev",style:"--c:var("+(SEV[b.severity]||SEV.None)+")"},b.severity||"None"),
         h("h3",{style:"display:inline"},link(b.title,b.report)),
-        h("p",{class:"meta"},[b.program,b.vuln,b.status,b.date].filter(Boolean).join(" · "))));
-    });
+        h("p",{class:"meta"},[b.program,b.vuln,b.status,b.date].filter(Boolean).join(" · "))))});
     bb.append(ul);
-  } else empty(bb,"Reports appear here once the program approves disclosure.");
+  }else empty(bb,"Reports appear here once the program approves disclosure.");
 
-  // Certs
   var cb=$("cert-body");
   (S.certs||[]).forEach(function(g){
-    var ul=h("ul",{class:"chips"});
-    g.items.forEach(function(i){ ul.append(h("li",0, typeof i==="string"?i:link(i.name,i.url))) });
+    var tone=TONES[g.tone]?g.tone:"blue",ul=h("ul",{class:"stamps"});
+    g.items.forEach(function(i){
+      var o=typeof i==="string"?{name:i}:i,inner=[o.name,o.date?h("small",0,o.date):null];
+      ul.append(h("li",{class:"stamp",style:"--c:var(--"+(tone==="gold"?"goldt":tone)+")"},o.url?h("a",{href:o.url},inner):inner));
+    });
     cb.append(h("div",{class:"grp"},h("h3",0,g.group),ul));
   });
   if((S.inProgress||[]).length){
-    cb.append(h("p",{class:"sub"},"In progress"));
-    var t=h("ul",{class:"todo"});
-    S.inProgress.forEach(function(i){ t.append(h("li",0,h("b",0,i.name)," ",h("span",0,i.note||""))) });
-    cb.append(t);
+    var pl=h("ul",{class:"stamps"});
+    S.inProgress.forEach(function(i){pl.append(h("li",{class:"stamp pending"},i.name,i.note?h("small",0,i.note):null))});
+    cb.append(h("p",{class:"sub"},"In progress"),pl);
   }
 
-  // Write-ups
-  var wb=$("write-body"), W=S.writeups||[];
+  var wb=$("write-body"),W=S.writeups||[];
   if(W.length){
     var wl=h("ul",{class:"rows"});
     W.slice().sort(function(a,b){return String(b.date).localeCompare(String(a.date))}).forEach(function(w){
-      wl.append(h("li",0,h("h3",0,link(w.title,w.url)),
-        h("p",{class:"meta"},[w.date,(w.tags||[]).join(", ")].filter(Boolean).join(" · ")),
-        w.summary?h("p",{style:"margin:.3rem 0 0"},w.summary):null));
-    });
+      wl.append(h("li",0,h("h3",0,link(w.title,w.url)),h("p",{class:"meta"},[w.date,(w.tags||[]).join(", ")].filter(Boolean).join(" · ")),
+        w.summary?h("p",{style:"margin:.3rem 0 0"},w.summary):null))});
     wb.append(wl);
-  } else empty(wb,"First write-up coming soon.");
+  }else empty(wb,"First write-up coming soon.");
 
-  // Projects
-  var pb=$("proj-body"), cards=h("div",{class:"cards"});
+  var cards=h("div",{class:"cards"});
   (S.projects||[]).forEach(function(p){
-    cards.append(h("article",{class:"card"},h("h3",0,p.name),
-      h("p",0,p.desc),
-      h("p",{class:"meta"},[p.status].concat(p.tags||[]).join(" · ")),
-      p.repo?h("a",{href:p.repo},"View on GitHub"):null));
-  });
-  pb.append(cards);
+    cards.append(h("article",{class:"card"},h("h3",0,p.name),h("p",0,p.desc),
+      h("p",{class:"meta"},[p.status].concat(p.tags||[]).join(" · ")),p.repo?h("a",{href:p.repo},"View on GitHub"):null))});
+  $("proj-body").append(cards);
 
-  // Stack
-  var sb=$("stack-body");
   (S.stack||[]).forEach(function(g){
-    var ul=h("ul",{class:"chips"}); g.items.forEach(function(i){ul.append(h("li",0,i))});
-    sb.append(h("div",{class:"grp"},h("h3",0,g.group),ul));
+    var ul=h("ul",{class:"chips"});g.items.forEach(function(i){ul.append(h("li",0,i))});
+    $("stack-body").append(h("div",{class:"grp"},h("h3",0,g.group),ul));
   });
 })();
 </script>
