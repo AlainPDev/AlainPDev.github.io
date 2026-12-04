@@ -1,707 +1,195 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Alain Perez — Python · DevSecOps · Cloud</title>
-<meta name="description" content="Alain Perez — software developer and security engineer in training. Five years of critical-care operations, now building in Python, cloud, and DevSecOps." />
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alain Perez · Security, Python and Cloud</title>
+<meta name="description" content="Alain Perez: security engineer in training with bug bounty reports on HackerOne, certifications, write-ups and open tools.">
+<meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  /* ── Tokens ───────────────────────────────────────────────
-     Palette derives from a patient telemetry monitor: slate
-     bezel, channel colors per vital sign. Cyan = SpO2 lane
-     (live/verified). Amber = caution lane (in progress).
-     Magenta = pressure lane (accent, used once).            */
-  :root {
-    --bezel:      #0d151f;
-    --panel:      #131e2b;
-    --panel-hi:   #1a2836;
-    --rule:       #24384a;
-    --ink:        #e6eef5;
-    --ink-dim:    #8ba3b8;
-    --ink-faint:  #566b7e;
-    --spo2:       #38d3d3;
-    --caution:    #f2b544;
-    --pressure:   #e0609a;
-
-    --display: 'Archivo', system-ui, sans-serif;
-    --body:    'IBM Plex Sans', system-ui, sans-serif;
-    --mono:    'IBM Plex Mono', ui-monospace, monospace;
-
-    --gut: clamp(1.25rem, 4vw, 3rem);
-    --maxw: 1080px;
-  }
-
-  *, *::before, *::after { box-sizing: border-box; }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    margin: 0;
-    background: var(--bezel);
-    color: var(--ink);
-    font-family: var(--body);
-    font-size: 16px;
-    line-height: 1.65;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  a { color: var(--spo2); text-decoration: none; }
-  a:hover { text-decoration: underline; text-underline-offset: 3px; }
-
-  :focus-visible {
-    outline: 2px solid var(--spo2);
-    outline-offset: 3px;
-    border-radius: 2px;
-  }
-
-  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gut); }
-
-  /* ── Channel label: the eyebrow is a monitor lane tag ──── */
-  .channel {
-    font-family: var(--mono);
-    font-size: 0.7rem;
-    font-weight: 500;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    margin: 0 0 1.5rem;
-  }
-  .channel::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--rule);
-  }
-
-  section { padding: clamp(3.5rem, 8vw, 6rem) 0; }
-
-  h2 {
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: clamp(1.6rem, 3.5vw, 2.2rem);
-    letter-spacing: -0.02em;
-    line-height: 1.15;
-    margin: 0 0 0.75rem;
-  }
-
-  .lede { color: var(--ink-dim); max-width: 62ch; margin: 0 0 2.5rem; }
-
-  /* ── Hero ──────────────────────────────────────────────── */
-  .hero {
-    position: relative;
-    padding: clamp(4rem, 12vw, 8rem) 0 clamp(3rem, 6vw, 4.5rem);
-    border-bottom: 1px solid var(--rule);
-    overflow: hidden;
-  }
-
-  .trace {
-    position: absolute;
-    inset: auto 0 0 0;
-    height: 140px;
-    width: 100%;
-    opacity: 0.5;
-    pointer-events: none;
-  }
-  .trace path {
-    fill: none;
-    stroke: var(--spo2);
-    stroke-width: 1.5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-dasharray: 2400;
-    stroke-dashoffset: 2400;
-    animation: sweep 9s linear infinite;
-    filter: drop-shadow(0 0 6px rgba(56, 211, 211, 0.5));
-  }
-  @keyframes sweep { to { stroke-dashoffset: -2400; } }
-
-  .hero-inner { position: relative; z-index: 1; }
-
-  .status {
-    font-family: var(--mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--spo2);
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 1.75rem;
-  }
-  .pulse {
-    width: 7px; height: 7px;
-    border-radius: 50%;
-    background: var(--spo2);
-    box-shadow: 0 0 0 0 rgba(56, 211, 211, 0.6);
-    animation: beat 2.2s ease-out infinite;
-  }
-  @keyframes beat {
-    0%   { box-shadow: 0 0 0 0 rgba(56, 211, 211, 0.55); }
-    70%  { box-shadow: 0 0 0 9px rgba(56, 211, 211, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(56, 211, 211, 0); }
-  }
-
-  h1 {
-    font-family: var(--display);
-    font-weight: 800;
-    font-size: clamp(2.6rem, 8vw, 5rem);
-    line-height: 0.95;
-    letter-spacing: -0.045em;
-    margin: 0 0 1.25rem;
-    font-stretch: expanded;
-  }
-
-  .role {
-    font-family: var(--mono);
-    font-size: clamp(0.85rem, 2vw, 1rem);
-    color: var(--ink-dim);
-    letter-spacing: 0.02em;
-    margin: 0 0 2rem;
-  }
-  .role b { color: var(--ink); font-weight: 500; }
-
-  .thesis {
-    font-size: clamp(1.05rem, 2.2vw, 1.3rem);
-    line-height: 1.6;
-    max-width: 58ch;
-    margin: 0 0 2.5rem;
-    color: var(--ink);
-  }
-  .thesis em {
-    font-style: normal;
-    color: var(--spo2);
-    border-bottom: 1px solid rgba(56, 211, 211, 0.35);
-  }
-
-  .links { display: flex; flex-wrap: wrap; gap: 0.7rem; }
-  .links a {
-    font-family: var(--mono);
-    font-size: 0.82rem;
-    padding: 0.6rem 1.1rem;
-    border: 1px solid var(--rule);
-    border-radius: 3px;
-    color: var(--ink);
-    background: var(--panel);
-    transition: border-color 0.18s, color 0.18s, transform 0.18s;
-  }
-  .links a:hover {
-    border-color: var(--spo2);
-    color: var(--spo2);
-    text-decoration: none;
-    transform: translateY(-1px);
-  }
-
-  /* ── Signature: the translation lanes ──────────────────── */
-  .lanes {
-    border: 1px solid var(--rule);
-    border-radius: 4px;
-    overflow: hidden;
-    background: var(--panel);
-  }
-  .lane-head {
-    display: grid;
-    grid-template-columns: 1fr 2.2rem 1fr;
-    background: var(--panel-hi);
-    border-bottom: 1px solid var(--rule);
-  }
-  .lane-head span {
-    font-family: var(--mono);
-    font-size: 0.66rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-    padding: 0.85rem 1.2rem;
-  }
-  .lane-head span:nth-child(2) { padding: 0.85rem 0; }
-
-  .lane {
-    display: grid;
-    grid-template-columns: 1fr 2.2rem 1fr;
-    align-items: center;
-    border-top: 1px solid var(--rule);
-    transition: background 0.18s;
-  }
-  .lane:first-of-type { border-top: none; }
-  .lane:hover { background: var(--panel-hi); }
-
-  .lane div { padding: 1rem 1.2rem; font-size: 0.94rem; }
-  .lane .from { color: var(--ink-dim); }
-  .lane .to   { color: var(--ink); font-weight: 500; }
-  .lane .arrow {
-    padding: 1rem 0;
-    text-align: center;
-    color: var(--spo2);
-    font-family: var(--mono);
-    font-size: 0.9rem;
-    opacity: 0.65;
-  }
-
-  @media (max-width: 620px) {
-    .lane-head { display: none; }
-    .lane { grid-template-columns: 1fr; padding: 0.4rem 0; }
-    .lane div { padding: 0.35rem 1.1rem; }
-    .lane .arrow { text-align: left; padding: 0 1.1rem; }
-    .lane .from::before {
-      content: 'CLINICAL / ';
-      font-family: var(--mono);
-      font-size: 0.6rem;
-      letter-spacing: 0.14em;
-      color: var(--ink-faint);
-    }
-    .lane .to::before {
-      content: 'TECHNICAL / ';
-      font-family: var(--mono);
-      font-size: 0.6rem;
-      letter-spacing: 0.14em;
-      color: var(--ink-faint);
-    }
-  }
-
-  /* ── Skills ────────────────────────────────────────────── */
-  .stack { display: grid; gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; }
-  .row {
-    background: var(--panel);
-    padding: 1.15rem 1.3rem;
-    display: grid;
-    grid-template-columns: minmax(130px, 180px) 1fr;
-    gap: 1.2rem;
-    align-items: baseline;
-  }
-  .row dt {
-    font-family: var(--mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.13em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-  }
-  .row dd { margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
-
-  .tag {
-    font-family: var(--mono);
-    font-size: 0.78rem;
-    padding: 0.22rem 0.6rem;
-    border-radius: 2px;
-    background: var(--panel-hi);
-    border: 1px solid var(--rule);
-    color: var(--ink);
-  }
-  .tag.learning {
-    color: var(--caution);
-    border-color: rgba(242, 181, 68, 0.3);
-    background: rgba(242, 181, 68, 0.06);
-  }
-
-  @media (max-width: 620px) {
-    .row { grid-template-columns: 1fr; gap: 0.7rem; }
-  }
-
-  /* ── Credentials ───────────────────────────────────────── */
-  .creds { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
-  @media (max-width: 800px) { .creds { grid-template-columns: 1fr; } }
-
-  .card {
-    border: 1px solid var(--rule);
-    border-radius: 4px;
-    background: var(--panel);
-    padding: 1.4rem 1.4rem 1.6rem;
-  }
-  .card > h3 {
-    font-family: var(--mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    margin: 0 0 0.35rem;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-  .card.verified > h3 { color: var(--spo2); }
-  .card.pending  > h3 { color: var(--caution); }
-  .card > p {
-    font-size: 0.85rem;
-    color: var(--ink-faint);
-    margin: 0 0 1.1rem;
-  }
-  .card ul { list-style: none; margin: 0; padding: 0; }
-  .card li {
-    font-size: 0.9rem;
-    padding: 0.5rem 0;
-    border-top: 1px solid var(--rule);
-    color: var(--ink-dim);
-  }
-  .card li:first-child { border-top: none; }
-  .card li b { color: var(--ink); font-weight: 500; }
-  .card li span {
-    display: block;
-    font-size: 0.78rem;
-    color: var(--ink-faint);
-  }
-
-  .dot { width: 6px; height: 6px; border-radius: 50%; flex: none; }
-  .verified .dot { background: var(--spo2); }
-  .pending  .dot { background: var(--caution); }
-
-  /* ── Projects ──────────────────────────────────────────── */
-  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
-  @media (max-width: 860px) { .grid3 { grid-template-columns: 1fr; } }
-
-  .proj {
-    border: 1px dashed var(--rule);
-    border-radius: 4px;
-    padding: 1.4rem;
-    background: transparent;
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-    transition: border-color 0.18s;
-  }
-  .proj:hover { border-color: var(--ink-faint); }
-  .proj h3 {
-    font-family: var(--display);
-    font-size: 1.05rem;
-    font-weight: 600;
-    margin: 0;
-    letter-spacing: -0.01em;
-  }
-  .proj p { margin: 0; font-size: 0.88rem; color: var(--ink-dim); }
-  .proj .meta {
-    margin-top: auto;
-    padding-top: 0.9rem;
-    font-family: var(--mono);
-    font-size: 0.72rem;
-    color: var(--ink-faint);
-    letter-spacing: 0.06em;
-  }
-
-  /* ── Footer ────────────────────────────────────────────── */
-  footer {
-    border-top: 1px solid var(--rule);
-    padding: 3rem 0;
-    color: var(--ink-faint);
-    font-size: 0.85rem;
-  }
-  .foot-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.5rem;
-    justify-content: space-between;
-    align-items: baseline;
-  }
-  footer .mono { font-family: var(--mono); font-size: 0.78rem; }
-
-  @media (prefers-reduced-motion: reduce) {
-    * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-    .trace path { stroke-dashoffset: 0; }
-  }
+:root{--bg:#F5F7F6;--panel:#fff;--ink:#16252D;--mute:#56676F;--line:#D3DCD9;--accent:#0F766E;
+--crit:#B42318;--high:#C2410C;--med:#946200;--low:#1D6FA5;--none:#56676F;
+--display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0E171B;--panel:#142026;--ink:#E6EEEC;--mute:#98AAB0;--line:#27373E;--accent:#4FD1C0;
+--crit:#F97066;--high:#FB923C;--med:#FACC15;--low:#60A5FA;--none:#98AAB0}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.65 var(--body)}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;gap:1.5rem;align-items:center;justify-content:space-between;min-height:3.5rem;flex-wrap:wrap}
+.brand{font:700 1.05rem var(--display);color:var(--ink);text-decoration:none}
+nav{display:flex;gap:1.1rem;flex-wrap:wrap}
+nav a{color:var(--mute);text-decoration:none;font-size:.95rem}
+nav a:hover{color:var(--ink)}
+.hero{padding:5rem 0 3rem}
+.status{display:inline-block;font-size:.9rem;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:.15rem .8rem;margin:0 0 1.5rem}
+h1{font:800 clamp(2.8rem,8vw,5.5rem)/.98 var(--display);letter-spacing:-.03em;margin:0 0 1rem}
+.role{font:500 1.25rem var(--display);color:var(--accent);margin:0 0 1.25rem}
+.intro{max-width:40rem;font-size:1.1rem;margin:0 0 1.5rem}
+.links{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin:0;padding:0;list-style:none;font-weight:500}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;margin-top:2.5rem}
+.board[hidden]{display:none}
+.tile{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:6px;padding:.8rem 1rem}
+.tile b{display:block;font:800 2.4rem/1 var(--display);color:var(--c)}
+.tile span{font-size:.9rem;color:var(--mute)}
+.sec{display:grid;grid-template-columns:13rem 1fr;gap:1rem 2.5rem;padding:3rem 0;border-top:1px solid var(--line)}
+h2{font:700 1.5rem/1.2 var(--display);margin:0;position:sticky;top:5rem;align-self:start}
+h3{font:600 1rem var(--body);margin:0}
+.empty{color:var(--mute);margin:0;max-width:34rem}
+.stats{display:flex;flex-wrap:wrap;gap:.5rem 2rem;margin:0 0 1.5rem}
+.stats div{display:flex;gap:.5rem;align-items:baseline}
+.stats dt{color:var(--mute);font-size:.9rem}.stats dd{margin:0;font:700 1.3rem var(--display)}
+.rows{list-style:none;margin:0;padding:0}
+.rows>li{padding:1rem 0;border-bottom:1px solid var(--line)}
+.rows>li:first-child{padding-top:0}
+.meta{color:var(--mute);font-size:.92rem;margin:.2rem 0 0}
+.sev{display:inline-flex;align-items:center;gap:.4rem;font-size:.85rem;font-weight:600;color:var(--c);border:1px solid var(--c);border-radius:99px;padding:0 .6rem;margin-right:.6rem}
+.sev::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--c)}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0 0;padding:0;list-style:none}
+.chips li{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:.1rem .6rem;font-size:.92rem}
+.chips a{text-decoration:none}
+.grp{margin:0 0 1.6rem}.grp h3{margin-bottom:.1rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:1.1rem}
+.card p{margin:.4rem 0 .6rem;font-size:.95rem}
+.sub{font:600 1.05rem var(--display);margin:2rem 0 .6rem}
+.todo{list-style:none;margin:0;padding:0}
+.todo li{padding:.35rem 0;border-bottom:1px dashed var(--line)}
+.todo span{color:var(--mute)}
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--mute);font-size:.92rem}
+@media (max-width:720px){.sec{grid-template-columns:1fr}h2{position:static}.board{grid-template-columns:repeat(2,1fr)}.hero{padding-top:3rem}}
 </style>
 </head>
 <body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top" id="brand"></a>
+  <nav aria-label="Sections">
+    <a href="#bounties">Bug bounty</a><a href="#certs">Certifications</a><a href="#writeups">Write-ups</a><a href="#projects">Projects</a><a href="#stack">Stack</a>
+  </nav>
+</div></header>
 
-<!-- ══ HERO ══════════════════════════════════════════════ -->
-<header class="hero">
-  <svg class="trace" viewBox="0 0 1200 140" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0,100 L180,100 L200,100 L210,72 L222,118 L234,40 L246,100 L268,100 L420,100
-             L438,100 L450,88 L462,100 L620,100 L640,100 L652,72 L664,118 L676,40 L688,100
-             L710,100 L880,100 L898,100 L910,88 L922,100 L1080,100 L1100,100 L1112,72
-             L1124,118 L1136,40 L1148,100 L1200,100" />
-  </svg>
+<main class="wrap" id="top">
+  <section class="hero">
+    <p class="status" id="status"></p>
+    <h1 id="name"></h1>
+    <p class="role" id="role"></p>
+    <p class="intro" id="intro"></p>
+    <ul class="links" id="links"></ul>
+    <div class="board" id="board" hidden aria-label="Bug bounty reports by severity"></div>
+  </section>
 
-  <div class="wrap hero-inner">
-    <div class="status"><span class="pulse"></span>Open to work · Remote / Madrid</div>
+  <section class="sec" id="bounties"><h2>Bug bounty on HackerOne</h2><div id="bounty-body"></div></section>
+  <section class="sec" id="certs"><h2>Certifications and training</h2><div id="cert-body"></div></section>
+  <section class="sec" id="writeups"><h2>Write-ups</h2><div id="write-body"></div></section>
+  <section class="sec" id="projects"><h2>Tools and projects</h2><div id="proj-body"></div></section>
+  <section class="sec" id="stack"><h2>Stack</h2><div id="stack-body"></div></section>
+</main>
+<footer><div class="wrap" id="foot"></div></footer>
 
-    <h1>Alain<br>Perez</h1>
+<script src="content.js"></script>
+<script>
+(function(){
+  var S = window.SITE, $ = function(id){return document.getElementById(id)};
+  // Build DOM with textContent only, and allow only safe URL schemes.
+  function safe(u){return typeof u==="string" && /^(https:\/\/|http:\/\/|mailto:|#|\/)/i.test(u) ? u : null}
+  function h(tag, attrs){
+    var e=document.createElement(tag); attrs=attrs||{};
+    for(var k in attrs){
+      if(k==="class") e.className=attrs[k];
+      else if(k==="href"){var u=safe(attrs[k]); if(u){e.setAttribute("href",u); if(/^https?:/i.test(u)){e.target="_blank"; e.rel="noopener noreferrer"}}}
+      else if(k==="style") e.style.cssText=attrs[k];
+      else e.setAttribute(k,attrs[k]);
+    }
+    for(var i=2;i<arguments.length;i++){var c=arguments[i]; if(c==null||c===false) continue; e.append(c.nodeType?c:document.createTextNode(c))}
+    return e;
+  }
+  function link(text,url){return url ? h("a",{href:url},text) : text}
+  function empty(el,msg){el.append(h("p",{class:"empty"},msg))}
 
-    <p class="role">
-      <b>Python</b> · <b>DevOps</b> · <b>DevSecOps</b> · <b>Cloud</b>
-      &nbsp;—&nbsp; MSIT · MSN Informatics · MBA · RN
-    </p>
+  document.title = S.name + " · Security, Python and Cloud";
+  $("brand").textContent = S.name; $("name").textContent = S.name;
+  $("role").textContent = S.role; $("intro").textContent = S.intro; $("status").textContent = S.status;
+  $("foot").textContent = S.footer;
 
-    <p class="thesis">
-      For five years I monitored critical systems around the clock, triaged alerts by
-      severity, escalated on protocol, and documented every action for audit. Then I
-      found out that job has <em>another name in tech</em>. Now I'm building the automated
-      version of it — Python and shell for the toil, Git for the history, pipelines for
-      the handoff, least privilege because I spent five years enforcing it on people's
-      medical records.
-    </p>
+  // Hero links
+  var L=S.links, labels={github:"GitHub",hackerone:"HackerOne",htb:"Hack The Box",credly:"Credly badges",linkedin:"LinkedIn",email:"Email"};
+  Object.keys(labels).forEach(function(k){ if(safe(L[k])) $("links").append(h("li",0,h("a",{href:L[k]},labels[k]))) });
 
-    <nav class="links" aria-label="Contact and profiles">
-      <a href="https://github.com/AlainPDev">GitHub ↗</a>
-      <a href="#stack">Stack</a>
-      <a href="#credentials">Credentials</a>
-      <a href="#projects">Projects</a>
-    </nav>
-  </div>
-</header>
+  // Bug bounty
+  var SEV={Critical:"--crit",High:"--high",Medium:"--med",Low:"--low",None:"--none"}, order=["Critical","High","Medium","Low"];
+  var B=S.bounties||[], bb=$("bounty-body");
+  if(B.length){
+    var board=$("board"); board.hidden=false;
+    order.forEach(function(s){
+      var n=B.filter(function(b){return b.severity===s}).length;
+      board.append(h("div",{class:"tile",style:"--c:var("+SEV[s]+")"},h("b",0,String(n)),h("span",0,s)));
+    });
+  }
+  var st=S.h1||{}, statKeys=[["rank","Rank"],["reputation","Reputation"],["signal","Signal"],["impact","Impact"]];
+  var dl=h("dl",{class:"stats"}); statKeys.forEach(function(p){ if(st[p[0]]!=null) dl.append(h("div",0,h("dt",0,p[1]),h("dd",0,String(st[p[0]])))) });
+  if(dl.children.length) bb.append(dl);
+  if(B.length){
+    var ul=h("ul",{class:"rows"});
+    B.slice().sort(function(a,b){return (order.indexOf(a.severity)+9)%9-(order.indexOf(b.severity)+9)%9 || String(b.date).localeCompare(String(a.date))}).forEach(function(b){
+      var c=SEV[b.severity]||SEV.None;
+      ul.append(h("li",0,
+        h("span",{class:"sev",style:"--c:var("+c+")"},b.severity||"None"),
+        h("h3",{style:"display:inline"},link(b.title,b.report)),
+        h("p",{class:"meta"},[b.program,b.vuln,b.status,b.date].filter(Boolean).join(" · "))));
+    });
+    bb.append(ul);
+  } else empty(bb,"Reports appear here once the program approves disclosure.");
 
-<!-- ══ SIGNATURE: TRANSLATION LANES ══════════════════════ -->
-<section id="translate">
-  <div class="wrap">
-    <p class="channel">Same job, different uniform</p>
-    <h2>The career change is narrower than it looks</h2>
-    <p class="lede">
-      Critical care and security operations are the same discipline wearing different
-      badges. Here's the mapping, one to one.
-    </p>
+  // Certs
+  var cb=$("cert-body");
+  (S.certs||[]).forEach(function(g){
+    var ul=h("ul",{class:"chips"});
+    g.items.forEach(function(i){ ul.append(h("li",0, typeof i==="string"?i:link(i.name,i.url))) });
+    cb.append(h("div",{class:"grp"},h("h3",0,g.group),ul));
+  });
+  if((S.inProgress||[]).length){
+    cb.append(h("p",{class:"sub"},"In progress"));
+    var t=h("ul",{class:"todo"});
+    S.inProgress.forEach(function(i){ t.append(h("li",0,h("b",0,i.name)," ",h("span",0,i.note||""))) });
+    cb.append(t);
+  }
 
-    <div class="lanes">
-      <div class="lane-head">
-        <span>What I did in the hospital</span>
-        <span></span>
-        <span>What it's called in tech</span>
-      </div>
+  // Write-ups
+  var wb=$("write-body"), W=S.writeups||[];
+  if(W.length){
+    var wl=h("ul",{class:"rows"});
+    W.slice().sort(function(a,b){return String(b.date).localeCompare(String(a.date))}).forEach(function(w){
+      wl.append(h("li",0,h("h3",0,link(w.title,w.url)),
+        h("p",{class:"meta"},[w.date,(w.tags||[]).join(", ")].filter(Boolean).join(" · ")),
+        w.summary?h("p",{style:"margin:.3rem 0 0"},w.summary):null));
+    });
+    wb.append(wl);
+  } else empty(wb,"First write-up coming soon.");
 
-      <div class="lane">
-        <div class="from">Watched telemetry across a full unit, 24/7, on rotating shifts</div>
-        <div class="arrow">→</div>
-        <div class="to">Continuous monitoring &amp; alert triage</div>
-      </div>
-      <div class="lane">
-        <div class="from">Sorted alarms by severity; escalated to the right team on protocol</div>
-        <div class="arrow">→</div>
-        <div class="to">Incident response &amp; escalation paths</div>
-      </div>
-      <div class="lane">
-        <div class="from">Enforced who could see which records, under HIPAA, every shift</div>
-        <div class="arrow">→</div>
-        <div class="to">Least privilege &amp; access control</div>
-      </div>
-      <div class="lane">
-        <div class="from">Charted every action so it would survive an audit years later</div>
-        <div class="arrow">→</div>
-        <div class="to">Documentation, runbooks &amp; evidence trails</div>
-      </div>
-      <div class="lane">
-        <div class="from">Ran root-cause review after adverse events, then changed the process</div>
-        <div class="arrow">→</div>
-        <div class="to">Post-incident review &amp; remediation</div>
-      </div>
-      <div class="lane">
-        <div class="from">Learned a new hospital's entire system stack in under a week, repeatedly</div>
-        <div class="arrow">→</div>
-        <div class="to">Ramping fast on unfamiliar codebases</div>
-      </div>
-    </div>
-  </div>
-</section>
+  // Projects
+  var pb=$("proj-body"), cards=h("div",{class:"cards"});
+  (S.projects||[]).forEach(function(p){
+    cards.append(h("article",{class:"card"},h("h3",0,p.name),
+      h("p",0,p.desc),
+      h("p",{class:"meta"},[p.status].concat(p.tags||[]).join(" · ")),
+      p.repo?h("a",{href:p.repo},"View on GitHub"):null));
+  });
+  pb.append(cards);
 
-<!-- ══ STACK ═════════════════════════════════════════════ -->
-<section id="stack">
-  <div class="wrap">
-    <p class="channel">Stack</p>
-    <h2>What I build with</h2>
-    <p class="lede">
-      Amber marks what I'm actively learning right now, not what I already ship.
-      I'd rather you know which is which.
-    </p>
-
-    <dl class="stack">
-      <div class="row">
-        <dt>Languages</dt>
-        <dd>
-          <span class="tag">Python</span>
-          <span class="tag">Bash</span>
-          <span class="tag">PowerShell</span>
-          <span class="tag">SQL</span>
-        </dd>
-      </div>
-      <div class="row">
-        <dt>Web</dt>
-        <dd>
-          <span class="tag">HTML</span>
-          <span class="tag">CSS</span>
-        </dd>
-      </div>
-      <div class="row">
-        <dt>Platforms</dt>
-        <dd>
-          <span class="tag">Linux</span>
-          <span class="tag">Windows Server</span>
-          <span class="tag">AWS</span>
-          <span class="tag">Azure</span>
-        </dd>
-      </div>
-      <div class="row">
-        <dt>Build &amp; ship</dt>
-        <dd>
-          <span class="tag">Git</span>
-          <span class="tag">GitHub</span>
-          <span class="tag learning">GitHub Actions</span>
-          <span class="tag learning">Docker</span>
-          <span class="tag learning">Terraform</span>
-        </dd>
-      </div>
-      <div class="row">
-        <dt>Security</dt>
-        <dd>
-          <span class="tag">Wireshark</span>
-          <span class="tag">Burp Suite</span>
-          <span class="tag">SIEM / QRadar</span>
-          <span class="tag">Nmap</span>
-          <span class="tag">TCP/IP</span>
-        </dd>
-      </div>
-      <div class="row">
-        <dt>Foundations</dt>
-        <dd>
-          <span class="tag">Data structures</span>
-          <span class="tag">Algorithms</span>
-          <span class="tag">OOP</span>
-          <span class="tag learning">Design patterns</span>
-          <span class="tag">Databases</span>
-        </dd>
-      </div>
-      <div class="row">
-        <dt>Ways of working</dt>
-        <dd>
-          <span class="tag">Scrum (PSM I)</span>
-          <span class="tag">ITIL v4</span>
-          <span class="tag">Six Sigma (DMAIC)</span>
-        </dd>
-      </div>
-      <div class="row">
-        <dt>Languages (human)</dt>
-        <dd>
-          <span class="tag">Spanish — native</span>
-          <span class="tag">English — native</span>
-          <span class="tag learning">French — B2</span>
-        </dd>
-      </div>
-    </dl>
-  </div>
-</section>
-
-<!-- ══ CREDENTIALS ═══════════════════════════════════════ -->
-<section id="credentials">
-  <div class="wrap">
-    <p class="channel">Credentials</p>
-    <h2>Earned, and in flight</h2>
-    <p class="lede">
-      Every certification here came from self-directed study while working full-time
-      shifts. Verifiable on Credly.
-    </p>
-
-    <div class="creds">
-      <div class="card verified">
-        <h3><span class="dot"></span>Earned</h3>
-        <p>Complete and verifiable.</p>
-        <ul>
-          <li><b>Degrees</b>
-            <span>MSIT — Florida State (3.98) · MSN Nursing Informatics — WGU · MBA — FIU (3.6) · BSN — University of Miami · RN, active</span>
-          </li>
-          <li><b>Security</b>
-            <span>CompTIA Security+ · IBM Cybersecurity Analyst · CompTIA CSIS</span>
-          </li>
-          <li><b>Networking &amp; systems</b>
-            <span>Network+ · CNIP · CIOS · Server+ · A+ · ITF+ · Google IT Support</span>
-          </li>
-          <li><b>Cloud</b>
-            <span>Azure Fundamentals (AZ-900) · AWS Cloud Practitioner · Cloud Essentials+</span>
-          </li>
-          <li><b>Development</b>
-            <span>PCEP — Python Institute · Open Source SW Dev, Linux &amp; Git — Coursera</span>
-          </li>
-          <li><b>Process</b>
-            <span>PSM I · ITIL v4 Foundation · Project+ · Google PM · ASQ Six Sigma Yellow Belt</span>
-          </li>
-          <li><b>Hands-on labs</b>
-            <span>TryHackMe — Cyber Defense · Jr Penetration Tester · Red Teaming · Web Fundamentals</span>
-          </li>
-        </ul>
-      </div>
-
-      <div class="card pending">
-        <h3><span class="dot"></span>In progress</h3>
-        <p>Started, not finished. Listed so you can hold me to it.</p>
-        <ul>
-          <li><b>IBM DevOps &amp; Software Engineering</b>
-            <span>Coursera — CI/CD, containers, microservices, TDD, Python app development</span>
-          </li>
-          <li><b>Software Design &amp; Architecture</b>
-            <span>University of Alberta, Coursera — OO design, design patterns, SOA</span>
-          </li>
-          <li><b>GitHub Actions</b>
-            <span>Microsoft training path — CI/CD workflow automation, pipeline design</span>
-          </li>
-          <li><b>AZ-104</b>
-            <span>Microsoft Certified: Azure Administrator Associate — target certification</span>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══ PROJECTS ══════════════════════════════════════════
-     TODO — Replace each placeholder below with a real repo.
-     Keep the honest framing: what it does, why you built it,
-     what you learned. Link the repo in the <h3>.
-     Delete this whole section if it's still empty when you
-     publish — an empty projects grid reads worse than none.
-     ═══════════════════════════════════════════════════════ -->
-<section id="projects">
-  <div class="wrap">
-    <p class="channel">Projects</p>
-    <h2>Things I'm building</h2>
-    <p class="lede">
-      Coursework artifacts and small tools, shipped as I go. All code lives on
-      <a href="https://github.com/AlainPDev">GitHub</a>.
-    </p>
-
-    <div class="grid3">
-      <!-- PLACEHOLDER 1 -->
-      <article class="proj">
-        <h3>Log triage tool</h3>
-        <p>
-          A Python CLI that parses auth logs, flags brute-force patterns, and writes
-          a structured report. Built to automate the alert triage I used to do by eye.
-        </p>
-        <div class="meta">PYTHON · IN PROGRESS</div>
-      </article>
-
-      <!-- PLACEHOLDER 2 -->
-      <article class="proj">
-        <h3>Containerized app + pipeline</h3>
-        <p>
-          A small Flask service with a Dockerfile and a GitHub Actions workflow that
-          runs tests and builds the image on every push.
-        </p>
-        <div class="meta">DOCKER · GITHUB ACTIONS · IN PROGRESS</div>
-      </article>
-
-      <!-- PLACEHOLDER 3 -->
-      <article class="proj">
-        <h3>Infrastructure as code</h3>
-        <p>
-          Terraform config that provisions a locked-down cloud environment — private
-          networking, least-privilege roles, no public buckets.
-        </p>
-        <div class="meta">TERRAFORM · AWS · IN PROGRESS</div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ══ FOOTER ════════════════════════════════════════════ -->
-<footer>
-  <div class="wrap foot-grid">
-    <div>
-      <p style="margin:0 0 0.35rem; color:var(--ink);">Alain Perez</p>
-      <p class="mono" style="margin:0;">Melbourne, FL · Dual US / Spanish citizen · Remote or Madrid</p>
-    </div>
-    <div class="mono">
-      <a href="https://github.com/AlainPDev">github.com/AlainPDev ↗</a>
-    </div>
-  </div>
-</footer>
-
+  // Stack
+  var sb=$("stack-body");
+  (S.stack||[]).forEach(function(g){
+    var ul=h("ul",{class:"chips"}); g.items.forEach(function(i){ul.append(h("li",0,i))});
+    sb.append(h("div",{class:"grp"},h("h3",0,g.group),ul));
+  });
+})();
+</script>
 </body>
 </html>
