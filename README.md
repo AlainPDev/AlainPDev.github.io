@@ -1,38 +1,111 @@
-# AlainPDev.github.io
- 
-Static portfolio. No build step, no dependencies. All content lives in `content.js`.
- 
-## Deploy (one time)
- 
-1. Open the `AlainPDev/AlainPDev.github.io` repo on GitHub.
-2. Replace `index.html` with the one here, and add `content.js` and this `README.md` (Add file, Upload files, then Commit).
-3. Go to Settings, Pages. Set Source to "Deploy from a branch", branch `main`, folder `/ (root)`.
-4. Wait about a minute, then open https://alainpdev.github.io.
- 
-## Update (every time)
- 
-Edit `content.js` on GitHub (pencil icon), commit, done.
- 
-| I did this | Edit this |
-|---|---|
-| Got a HackerOne report resolved | Add an object to `bounties` |
-| Earned a cert | Add the name to a group in `certs` (use `{name, url}` to link the Credly page) |
-| Finished a course | Move it from `inProgress` to `certs` |
-| Wrote a post | Add an object to `writeups` |
-| Built a tool | Add an object to `projects` and set `repo` to the GitHub URL |
-| Created a HackerOne or HTB profile | Fill in `links` and `h1` |
- 
-Copy-paste templates are commented out in `content.js`.
- 
-## Rules for bounty entries
- 
-- Only list reports the program allows you to disclose. Check the program policy first.
-- For private programs, use "Private program" and leave `report` as `null`.
-- Never include credentials, tokens, internal hostnames or customer data.
- 
-## Notes
- 
-- Fields set to `null` are hidden automatically.
-- The severity board in the hero counts your `bounties` and appears when you add your first one.
-- Content is inserted with `textContent` and links are limited to `https`, `http`, `mailto` and relative URLs.
- 
+# Offensive Security & Network Tooling Arsenal
+
+[![Hack The Box](https://shields.io)](https://profile.hackthebox.com/profile/019ff5da-340b-732c-b0c0-fd3447993005?utm_medium=copy_url)
+[![HackerOne](https://shields.io)](https://hackerone.com/nomadhacker1?type=user)
+[![Credly](https://shields.io)](https://www.credly.com/users/alain-perez)
+
+A curated collection of custom penetration testing utilities, network scanners, and red team proof-of-concepts written in **Python**, **Go**, and **Bash**. 
+
+This repository serves as an active research lab and portfolio documenting offensive security mechanics, protocol analysis, and automated reconnaissance workflows.
+
+> **⚠️ Legal & Ethical Disclaimer:** All scripts, binaries, and proof-of-concepts in this repository are developed **strictly for educational purposes, academic research, and authorized security assessments**. Unauthorized access, scanning, or exploitation of systems without explicit, prior written permission from the system owner is illegal. The author assumes no liability and is not responsible for any misuse or damage caused by these tools.
+
+---
+
+## 🏆 Security Portfolio, Certifications & Labs
+
+Beyond custom tool development, my offensive security research, bug bounty hunting, and verified credentials are publicly tracked across the following platforms:
+
+| Platform | Handle / Profile | Focus Area |
+| :--- | :--- | :--- |
+| **Hack The Box** | [`@Nomad1`](https://profile.hackthebox.com/profile/019ff5da-340b-732c-b0c0-fd3447993005?utm_medium=copy_url) | Active Directory exploitation, web application penetration testing, red team labs, and CPTS/CWES coursework. |
+| **HackerOne** | [`@nomadhacker1`](https://hackerone.com/nomadhacker1?type=user) | Coordinated vulnerability disclosure (CVD), web/API security research, and reconnaissance automation. |
+| **Credly** | [`Alain Perez`](https://www.credly.com/users/alain-perez) | Verified industry certifications across cybersecurity, cloud infrastructure, and IT governance. |
+
+### 🎖️ Verified Credentials & Continuous Learning
+* **Credly Verified Badges:** View full verification details and cryptographic assertions on my [Credly Profile](https://www.credly.com/users/alain-perez).
+* **Hack The Box Labs & Tracks:** Live machine completions, pro labs, and academy certifications are synced on my [HTB Public Profile](https://profile.hackthebox.com/profile/019ff5da-340b-732c-b0c0-fd3447993005?utm_medium=copy_url).
+* **Bug Bounty & Vulnerability Research:** Public disclosures, reputation metrics, and program activity can be viewed on [HackerOne](https://hackerone.com/nomadhacker1?type=user).
+
+---
+
+## 📂 Repository Structure
+
+Tools are organized by functional category and primary programming language:
+
+```text
+├── reconnaissance/       # Host discovery, port scanners, and OSINT automation
+├── web-security/         # HTTP fuzzers, header analyzers, and vulnerability checks
+├── network-attacks/      # Packet crafting, MITM utilities, and protocol parsers
+├── red-team-pocs/        # Post-exploitation, payload delivery, and Windows/Linux lab utilities
+└── automation-scripts/   # Bash wrappers and environment setup helpers
+```
+
+---
+
+## 🛠️ Tool Index
+
+*Note: This repository is actively maintained as new research and lab modules are completed.*
+
+### 🐍 Python Tools
+*Focus: Rapid prototyping, packet manipulation (`scapy`), web requests, and automation.*
+* **`[scanner_name.py]`** *(Coming Soon)* – Multi-threaded TCP/UDP port scanner and service banner grabber.
+* **`[web_enum.py]`** *(Coming Soon)* – Automated directory brute-forcer and HTTP response analyzer.
+* **`[packet_sniffer.py]`** *(Coming Soon)* – Custom network traffic sniffer for analyzing raw Ethernet, IP, and TCP/UDP headers.
+
+### 🐹 Go (Golang) Tools
+*Focus: High-concurrency network scanning, cross-platform standalone binaries, and speed.*
+* **`[go-recon]`** *(Coming Soon)* – Concurrent subdomain enumerator and DNS resolver utilizing worker pools.
+* **`[go-portscan]`** *(Coming Soon)* – Fast, lightweight TCP connect scanner compiled for Linux and Windows targets.
+
+### 🐚 Bash & System Utilities
+*Focus: Linux privilege escalation checks, log parsing, and reconnaissance chaining.*
+* **`[recon_wrapper.sh]`** *(Coming Soon)* – Automates initial enumeration workflows by chaining standard Linux networking utilities.
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+Depending on the tool you intend to run, ensure your lab environment has the following installed:
+* **Python:** `3.10+` with `pip`
+* **Go:** `1.21+` (for compiling Go source files into standalone binaries)
+* **OS:** Linux (Kali, Parrot, or Ubuntu recommended) or Windows/macOS via WSL2
+
+### General Setup
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com[your-username]/[repo-name].git
+   cd [repo-name]
+   ```
+
+2. **For Python tools:**
+   Navigate to the specific tool's directory and install its dependencies (if a `requirements.txt` is present):
+   ```bash
+   cd reconnaissance/[tool-folder]
+   pip install -r requirements.txt
+   python3 [script_name].py -h
+   ```
+
+3. **For Go tools:**
+   Navigate to the Go project directory and build the binary:
+   ```bash
+   cd reconnaissance/[go-tool-folder]
+   go build -o [tool-name] main.go
+   ./[tool-name] -h
+   ```
+
+---
+
+## 🎯 Core Focus Areas
+
+* **Network Fundamentals:** Low-level socket programming, raw packet inspection, and protocol behavior.
+* **Concurrency & Performance:** Leveraging Go goroutines and Python threading/asyncio to optimize scanning speed without overwhelming target networks.
+* **Offensive Mechanics:** Understanding how red team tools operate under the hood to build better detection and defense strategies.
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License. See the `LICENSE` file for full details.
