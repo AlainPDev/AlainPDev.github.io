@@ -60,10 +60,7 @@ window.SITE = {
   inProgress: [
     { name: "HTB CDSA", note: "Hack The Box" },
     { name: "HTB CPTS", note: "Hack The Box" },
-    { name: "HTB CWES", note: "Hack The Box" },
-    { name: "AZ-104", note: "Azure Administrator" },
-    { name: "IBM DevOps and Software Engineering", note: "Coursera" },
-    { name: "GitHub Actions", note: "Microsoft path" }
+    { name: "HTB CWES", note: "Hack The Box" }
   ],
 
   stack: [
@@ -74,5 +71,5 @@ window.SITE = {
     { group: "Human languages", items: ["Spanish (native)", "English (native)", "French (B2)"] }
   ],
 
-  footer: "Melbourne, FL · Dual US / Spanish citizen · Remote or Madrid"
+  footer: "EU/Hong Kong · Remote"
 };
