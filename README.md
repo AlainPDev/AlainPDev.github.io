@@ -21,6 +21,7 @@ Beyond custom tool development, my offensive security research, bug bounty hunti
 | **Hack The Box** | [`@Nomad1`](https://profile.hackthebox.com/profile/019ff5da-340b-732c-b0c0-fd3447993005?utm_medium=copy_url) | Active Directory exploitation, web application penetration testing, red team labs, and CPTS/CWES coursework. |
 | **HackerOne** | [`@nomadhacker1`](https://hackerone.com/nomadhacker1?type=user) | Coordinated vulnerability disclosure (CVD), web/API security research, and reconnaissance automation. |
 | **Credly** | [`Alain Perez`](https://www.credly.com/users/alain-perez) | Verified industry certifications across cybersecurity, cloud infrastructure, and IT governance. |
+| **Github** | [`Portfolio`](https://alainpdev.github.io/) | Updated. |
 
 ### 🎖️ Verified Credentials & Continuous Learning
 * **Credly Verified Badges:** View full verification details and cryptographic assertions on my [Credly Profile](https://www.credly.com/users/alain-perez).
